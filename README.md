@@ -6,17 +6,17 @@ I maintain this mainly for my own Firefox setup, so it stays lightweight and ski
 
 ## Browser Support
 
-| Browser | [uBlock Origin](#setup-ublock-origin) (`vaft-ublock-origin.js`) | [Userscript](#setup-userscript) (`vaft.user.js`) |
+| Browser | [Option 1: uBlock Origin](#option-1-ublock-origin) | [Option 2: Userscript](#option-2-userscript) |
 | --- | --- | --- |
 | **Firefox** | Supported | Supported |
 | **Brave** | Supported (MV2 uBO) | Supported |
-| **Chrome** | Not supported (MV3 uBO Lite lacks `userResourcesLocation`) | Supported *(enable **Allow User Scripts**)* |
+| **Chrome** | Not supported (uBO Lite) | Supported *(enable **Allow User Scripts**)* |
 | **Edge / Vivaldi / Opera** | Use the userscript | Supported |
 | **Safari** | Not supported | Untested / unreliable |
 
-Pick **one** method below and disable any other Twitch-specific ad blockers first. Stacking them usually breaks the player.
+Pick **one** option below and disable any other Twitch-specific ad blockers first. Stacking them usually breaks the player.
 
-## Setup: uBlock Origin
+## Option 1: uBlock Origin
 
 1. Open the **uBlock Origin Dashboard** (click the uBlock Origin icon, then the gears icon).
 2. Go to **My filters**, paste this line, and click **Apply changes**:
@@ -30,9 +30,9 @@ Pick **one** method below and disable any other Twitch-specific ad blockers firs
 
    ![Enable "I am an advanced user" and click the advanced settings gears icon](docs/ublock-advanced-settings.png)
 
-4. Find `userResourcesLocation` at the bottom, replace `unset` with the URL below (if there is already a URL there, add a space and put this after it), then click **Apply changes**:
+4. Find `userResourcesLocation unset` at the bottom, replace the entire line with the one below (if you already have a URL there, append this URL after a space instead), then click **Apply changes**:
    ```text
-   https://raw.githubusercontent.com/Banobo/purple-imp/master/vaft/vaft-ublock-origin.js
+   userResourcesLocation https://raw.githubusercontent.com/Banobo/purple-imp/master/vaft/vaft-ublock-origin.js
    ```
 
    ![Set userResourcesLocation to the Purple Imp vaft-ublock-origin.js URL](docs/ublock-user-resources-location.png)
@@ -43,9 +43,9 @@ To remove it later, delete the line in **My filters** and set `userResourcesLoca
 
 > [!NOTE]
 > - If you don't want automatic updates from `master`, pin a specific commit permalink instead.
-> - uBlock Origin occasionally stops applying custom scriptlets for no clear reason ([#200](https://github.com/pixeltris/TwitchAdSolutions/issues/200)). If that happens, switch to the **Userscript** setup below.
+> - uBlock Origin occasionally stops applying custom scriptlets for no clear reason ([#200](https://github.com/pixeltris/TwitchAdSolutions/issues/200)). If that happens, switch to **Option 2: Userscript** below.
 
-## Setup: Userscript
+## Option 2: Userscript
 
 Install a userscript manager, then open [vaft.user.js](https://github.com/Banobo/purple-imp/raw/master/vaft/vaft.user.js). Your manager should prompt you to install it (it shows up as **Purple Imp (vaft)**).
 
