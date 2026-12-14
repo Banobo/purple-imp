@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate and test vaft
+        run: |
+          node scripts/sync-vaft.js
+          git diff --exit-code vaft/
+          node tests/vaft.test.js
